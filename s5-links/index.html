@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>中五化學連結</title>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;padding:24px;background:#f6f7f9;color:#111}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;padding:24px;color:#111;min-height:100vh;background:linear-gradient(120deg,#fff5f5,#ffe4e6,#fef3c7,#fee2e2);background-size:300% 300%;animation:bgmove 12s ease infinite}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.bubble{position:fixed;border-radius:50%;background:rgba(220,38,38,.14);animation:float 9s ease-in-out infinite;pointer-events:none}
+.b1{width:180px;height:180px;left:-50px;top:8%}
+.b2{width:120px;height:120px;right:-30px;top:28%;animation-delay:-3s}
+.b3{width:90px;height:90px;left:18%;bottom:6%;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+h1,p,a.card{position:relative;z-index:1}
+a.card{transition:transform .2s} a.card:active{transform:scale(.98)}
 h1{font-size:28px;margin:8px 0 4px}
 p{color:#555;margin:0 0 20px}
 a.card{display:block;background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px;margin:14px 0;text-decoration:none;color:#111;font-size:20px;font-weight:700}
 a.card span{display:block;font-size:15px;font-weight:400;color:#555;margin-top:6px}
 </style>
 </head>
-<body>
+<body><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
 <h1>中五化學連結</h1>
 <p>按你需要，揀下面其中一個入去。</p>
 <a class="card" href="https://linktr.ee/marcolam20">中五連結<span>Linktree</span></a>
