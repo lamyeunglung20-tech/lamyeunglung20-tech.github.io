@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef1f5">
+  <meta name="description" content="觀察碳酸鈣與氫氯酸的 3D 反應，以及燒瓶和反應混合物的總質量隨時間的變化。">
+  <title>碳酸鈣與氫氯酸｜反應速率實驗室</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="modulepreload" href="./apparatus.js">
+  <link rel="modulepreload" href="./vendor/three.module.js">
+  <link rel="modulepreload" href="./vendor/three.core.js">
+</head>
+<body>
+  <main class="lab">
+    <header class="header">
+      <p class="subject">化學實驗 · 反應速率</p>
+      <h1>碳酸鈣與氫氯酸的反應</h1>
+    </header>
+
+    <section class="panel experiment" aria-labelledby="apparatus-title">
+      <div class="panel-top">
+        <h2 id="apparatus-title">3D 實驗裝置</h2>
+        <span id="status" class="status" data-state="ready" role="status">準備開始</span>
+      </div>
+      <div class="experiment-layout">
+        <div class="stage" id="stage">
+          <div id="scene" role="img" aria-label="錐形瓶放在電子天平上，瓶內有碳酸鈣小塊和氫氯酸，瓶口放有棉花。"></div>
+          <div class="fallback" id="fallback" aria-hidden="true">
+            <i class="fallback-flask"><i class="fallback-liquid"></i><i class="fallback-solid"></i><i class="fallback-bubble"></i></i>
+            <i class="fallback-cotton"></i><i class="fallback-platform"></i><i class="fallback-balance"><span id="fallback-mass">150.00 g</span></i>
+          </div>
+          <div class="labels" aria-hidden="true">
+            <span class="callout cotton" data-target="cotton">棉花</span>
+            <span class="callout solid">碳酸鈣 <b>CaCO<sub>3</sub></b></span>
+            <span class="callout acid" data-target="acid">氫氯酸 <b>HCl(aq)</b></span>
+            <span class="callout scale" data-target="scale">電子天平</span>
+          </div>
+          <button id="reset-view" class="reset-view" type="button" hidden>重設視角</button>
+        </div>
+      </div>
+      <p class="equation" aria-label="碳酸鈣和氫氯酸反應，生成氯化鈣、水和二氧化碳">
+        <span>CaCO<sub>3</sub> + 2HCl</span><span aria-hidden="true">→</span><b>CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub></b>
+      </p>
+      <div class="controls">
+        <div class="buttons">
+          <button id="play" class="play" type="button">開始反應</button>
+          <button id="reset" class="secondary" type="button">重設</button>
+          <label class="speed">速度 <select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="20">20×</option></select></label>
+        </div>
+        <label class="seek"><span>時間軸</span><input id="seek" type="range" min="0" max="360" step="1" value="0" aria-label="反應時間"><span id="time">0:00 / 6:00</span></label>
+      </div>
+    </section>
+
+    <section class="panel chart-panel" aria-labelledby="chart-title">
+      <div class="panel-top chart-header">
+        <h2 id="chart-title">燒瓶和反應混合物的總質量</h2>
+      </div>
+      <div class="chart"><canvas id="chart" role="img" aria-label="總質量起初下降較慢，之後下降加快，接近第 4 分鐘時趨平，並維持在 143.5 克。"></canvas></div>
+      <details class="chart-hint">
+        <summary class="secondary"><span class="show-hint">顯示提示</span><span class="hide-hint">收起提示</span></summary>
+        <p class="chart-note">反應初期，部分二氧化碳先溶於氫氯酸溶液，總質量下降較慢。溶液接近飽和後，較多二氧化碳逸出，總質量下降加快。</p>
+      </details>
+    </section>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
